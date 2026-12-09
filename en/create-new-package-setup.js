@@ -3154,11 +3154,62 @@ var today = new Date();
 
 
 
+// The start date text that 'selectedStartYear' belongs to (an imported package fills the date inputs without a year)
+let selectedStartYearDateText = '';
+
+// Get the year of a date text like '5 Jan': use the year written in it if it has one,
+// otherwise a month before the current month means the date is in the next year
+function getCustomDatePickerDateYear(dateText) {
+    let now = new Date();
+    let parts = dateText.trim().split(/\s+/);
+    if (/^\d{4}$/.test(parts[2])) {
+        return parseInt(parts[2], 10);
+    }
+    let month = parseArabicDate(parts[0] + ' ' + parts[1], now.getFullYear()).getMonth();
+    return month < now.getMonth() ? now.getFullYear() + 1 : now.getFullYear();
+}
+
+// Make 'selectedStartYear' match the date in the start input (for example after importing a package)
+function syncSelectedStartYearWithStartInput() {
+    let startVal = document.getElementById('whole_package_start_date_input_id').value.trim();
+    if (!startVal || (selectedStartYear && startVal === selectedStartYearDateText)) {
+        return;
+    }
+    selectedStartYear = getCustomDatePickerDateYear(startVal);
+    selectedStartMonth = parseArabicDate(startVal, selectedStartYear).getMonth();
+    selectedStartYearDateText = startVal;
+}
+
+// Get the full date in the end input: the year written in it, otherwise the start date year
+// (moved to the next year when the end day comes before the start day)
+function getWholePackageEndDateWithYear() {
+    let endVal = document.getElementById('whole_package_end_date_input_id').value.trim();
+    let startVal = document.getElementById('whole_package_start_date_input_id').value.trim();
+    let endParts = endVal.split(/\s+/);
+    if (!startVal || /^\d{4}$/.test(endParts[2])) {
+        return parseArabicDate(endParts[0] + ' ' + endParts[1], getCustomDatePickerDateYear(endVal));
+    }
+    let startDate = parseArabicDate(startVal, selectedStartYear);
+    let endDate = parseArabicDate(endParts[0] + ' ' + endParts[1], startDate.getFullYear());
+    if (endDate < startDate) {
+        endDate.setFullYear(startDate.getFullYear() + 1);
+    }
+    return endDate;
+}
+
 // Inputs date for whole package start period
 var wholePackageStartDatePicker = new Pikaday({
     field: document.getElementById('whole_package_start_date_input_id'),
     format: 'DD-M',
     minDate: today,
+    onOpen: function () {
+        // Open on the date in the start input with its right year (an imported date like '5 Jan' can be in the next year)
+        let startDateInput = document.getElementById('whole_package_start_date_input_id').value.trim();
+        if (startDateInput) {
+            syncSelectedStartYearWithStartInput();
+            this.gotoDate(parseArabicDate(startDateInput, selectedStartYear));
+        }
+    },
     toString(date, format) {
         let day = date.getDate();
         let month = getArabicMonthName(date.getMonth());
@@ -3185,6 +3236,7 @@ var wholePackageStartDatePicker = new Pikaday({
         let selectedDate = this.getDate();
         selectedStartYear = selectedDate.getFullYear(); // Store the selected year
         selectedStartMonth = selectedDate.getMonth();   // Store the selected month
+        selectedStartYearDateText = document.getElementById('whole_package_start_date_input_id').value.trim();
         let minEndDate = new Date(selectedDate);
         minEndDate.setDate(minEndDate.getDate() + 1); // Ensure end date is at least one day after the start date
         wholePackageEndDatePicker.setMinDate(minEndDate); // Update min date for the second picker
@@ -3225,21 +3277,26 @@ var wholePackageEndDatePicker = new Pikaday({
         let endDateInput = document.getElementById('whole_package_end_date_input_id').value;
         let startDateInput = document.getElementById('whole_package_start_date_input_id').value;
 
+        // Make sure the start date year is right (an imported date like '5 Jan' can be in the next year)
+        syncSelectedStartYearWithStartInput();
+
+        if (startDateInput) {
+            // The end date must be at least one day after the start date
+            let minEndDate = parseArabicDate(startDateInput.trim(), selectedStartYear);
+            minEndDate.setDate(minEndDate.getDate() + 1);
+            this.setMinDate(minEndDate);
+        }
+
         let currentDate;
         if (endDateInput) {
-            // If there's a date in the end date input, parse it and navigate to that date
-            currentDate = parseArabicDate(endDateInput);
+            // If there's a date in the end date input, navigate to that date (with its right year)
+            currentDate = getWholePackageEndDateWithYear();
         } else if (startDateInput) {
-            // If there's a start date, parse it and navigate to that date
-            currentDate = parseArabicDate(startDateInput);
+            // If there's a start date, navigate to that date (with its right year)
+            currentDate = parseArabicDate(startDateInput.trim(), selectedStartYear);
         } else {
             // Default to today or previously selected date
             currentDate = this.getDate() || new Date();
-        }
-
-        if (selectedStartYear && selectedStartMonth !== undefined) {
-            currentDate.setFullYear(selectedStartYear);
-            currentDate.setMonth(selectedStartMonth);
         }
 
         this.gotoDate(currentDate);
