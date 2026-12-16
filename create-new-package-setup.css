@@ -1,12 +1,10 @@
-﻿@import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@100..900&display=swap');
-
+@import url("https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@100..900&display=swap");
 
 /* Change the background color and text color of highlighted text */
 ::selection {
     background-color: rgb(0, 180, 168);
     color: white;
 }
-
 
 /* All */
 * {
@@ -18,7 +16,6 @@
     direction: rtl;
 }
 
-
 /* Body */
 body {
     opacity: 0;
@@ -28,21 +25,6 @@ body {
     transition: all 0.5s ease-in-out;
     color: black !important;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* Password prompt full screen styling */
 .password-prompt {
@@ -102,16 +84,6 @@ body {
 .prompt-box button:hover {
     background-color: #0056b3;
 }
-
-
-
-
-
-
-
-
-
-
 
 /* Close Sell Messga Styling */
 .modal-box {
@@ -200,16 +172,6 @@ input {
     transition: border-color 0.15s ease;
 }
 
-
-
-
-
-
-
-
-
-
-
 /* Special Effects */
 .black_overlay {
     z-index: 999;
@@ -222,7 +184,6 @@ input {
     left: 0;
     transition: opacity 0.1s ease-in-out;
 }
-
 
 /* TextArea for full screen mood */
 .package_details_input_class {
@@ -245,7 +206,6 @@ input {
 #clint_movements_whole_day_actions_details_textarea_id {
     height: 10vw;
 }
-
 
 /* Enter textArea full screen mood button */
 .textarea_open_fullscreen_icon_class {
@@ -283,8 +243,6 @@ input {
 .exit_full_screen_icon:hover {
     background: rgb(195, 0, 0);
 }
-
-
 
 /* Clint movements tutorial */
 .clint_movements_full_page_div {
@@ -331,9 +289,6 @@ input {
     cursor: pointer;
 }
 
-
-
-
 /* Hotel info message box */
 #hotel_important_info_box_div {
     position: fixed;
@@ -349,7 +304,9 @@ input {
     z-index: 1000;
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.2s ease-in-out, visibility 0.2s ease-in-out;
+    transition:
+        opacity 0.2s ease-in-out,
+        visibility 0.2s ease-in-out;
 }
 
 #hotel_important_info_box_div p {
@@ -366,47 +323,12 @@ input {
     right: 15px;
 }
 
-
-
-
-
-
-
-
-
 /* Exported pdf file element */
 .inserted_package_data_section_page_image_class {
     display: none;
     width: 100%;
     padding-top: 50px;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* Header */
 #header {
@@ -462,25 +384,6 @@ input {
     /* Allows items to grow and shrink as needed */
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #google_sheet_data_controller_div {
     width: 100%;
     margin-top: 7.5vw;
@@ -519,19 +422,6 @@ input {
     background: rgb(213, 213, 213);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* Importing and deleting data from localStorage */
 .google_sheet_dropdown_div_class h6 {
     background: darkred;
@@ -569,13 +459,6 @@ input {
     margin-left: 5px;
 }
 
-
-
-
-
-
-
-
 #filter_google_sheet_packages_names_div {
     width: 100%;
     display: grid;
@@ -604,24 +487,6 @@ input {
     box-sizing: border-box;
     /* Ensures border does not affect size */
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* Create New hotel Package Section */
 #create_new_hotel_package_section {
@@ -656,11 +521,6 @@ input {
     width: 100%;
 }
 
-
-
-
-
-
 #hotel_two_room_data_input_divs_container {
     width: 100%;
     display: flex;
@@ -689,18 +549,11 @@ input {
     width: 86.7%;
 }
 
-
-
 /* Styling for setting the second hotel room data inputs width value */
 .second_room_data_inputs_full_width_class input,
 .second_room_data_inputs_full_width_class textarea {
     width: 100%;
 }
-
-
-
-
-
 
 /* Package inputs styling */
 .package_info_input_div {
@@ -732,19 +585,11 @@ input {
     text-align: center;
 }
 
-
-
-
 #all_editing_flight_row_data_inputs_div {
     display: flex;
     flex-direction: column;
     justify-content: center;
 }
-
-
-
-
-
 
 .clint_package_type_div_class {
     display: flex;
@@ -782,26 +627,20 @@ input {
 
 .custom_checkbox label::before {
     background-color: white;
-    content: '';
+    content: "";
     width: 3vw;
     height: 3vw;
     margin-left: 2px;
     display: inline-block;
     border-radius: 50%;
-    transition: background-color 0.3s, border-color 0.3s;
+    transition:
+        background-color 0.3s,
+        border-color 0.3s;
 }
 
-.custom_checkbox input[type="checkbox"]:checked+label::before {
+.custom_checkbox input[type="checkbox"]:checked + label::before {
     background-color: rgb(0, 255, 0);
 }
-
-
-
-
-
-
-
-
 
 /* Package including data checkbox */
 .package_including_details_div_class {
@@ -844,17 +683,19 @@ input {
 
 .package_including_data_custom_checkbox label::before {
     background-color: var(--checkbox-color, white);
-    content: '';
+    content: "";
     width: 3vw;
     height: 3vw;
     display: inline-block;
     border-radius: 50%;
     flex-shrink: 0;
     /* Prevent shrinking */
-    transition: background-color 0.3s, border-color 0.3s;
+    transition:
+        background-color 0.3s,
+        border-color 0.3s;
 }
 
-.package_including_data_custom_checkbox input[type="checkbox"]:checked+label::before {
+.package_including_data_custom_checkbox input[type="checkbox"]:checked + label::before {
     background-color: var(--checkbox-color, rgb(0, 255, 0));
 }
 
@@ -863,11 +704,6 @@ input {
     line-height: 1.2;
     /* Adjust line height if necessary */
 }
-
-
-
-
-
 
 /* Show package total price check box */
 /* .show_package_total_price_checkbox_div {
@@ -919,18 +755,6 @@ input {
     background-color: var(--checkbox-color, rgb(0, 255, 0));
 } */
 
-
-
-
-
-
-
-
-
-
-
-
-
 /* Submit data icon */
 .submit_package_pdf_div {
     width: 100%;
@@ -962,15 +786,10 @@ input {
     transition: all 0.1s ease-in-out;
 }
 
-
 #clint_inputs_submit_icon {
     opacity: 0;
     pointer-events: none;
 }
-
-
-
-
 
 /* Styling for separating two insert package data to pdf icons */
 .two_icons_insert_data_package_pdf_div {
@@ -979,14 +798,6 @@ input {
     justify-content: space-between;
     align-items: center;
 }
-
-
-
-
-
-
-
-
 
 .edit_data_controll_icons_div {
     display: flex;
@@ -997,13 +808,6 @@ input {
 .edit_data_controll_icons_div div {
     margin: 10px 5px 0;
 }
-
-
-
-
-
-
-
 
 /* Filter company names div */
 .searchable_names_dropdown_class {
@@ -1020,7 +824,9 @@ input {
     justify-content: flex-start;
     align-items: center;
     transform: translateY(100%);
-    transition: transform 0.1s ease-in-out, height 0.1s ease-in-out;
+    transition:
+        transform 0.1s ease-in-out,
+        height 0.1s ease-in-out;
 }
 
 /* Visible state for the dropdown */
@@ -1056,7 +862,6 @@ input {
     direction: ltr;
     /* Ensure placeholder text is also aligned correctly */
 }
-
 
 /* Company name options */
 .company_names_options_dropdown_class {
@@ -1117,26 +922,6 @@ input {
     border: 1px solid black;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* Create new flight package section */
 #create_new_flight_package_section {
     display: flex;
@@ -1144,25 +929,6 @@ input {
     justify-content: center;
     align-items: center;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* Create new clint movements plane section */
 #create_new_clint_movements_paln_section {
@@ -1201,13 +967,6 @@ input {
     opacity: 0.8;
 }
 
-
-
-
-
-
-
-
 /* Clint movements places names */
 .clint_movements_places_full_page_div {
     z-index: 999;
@@ -1242,52 +1001,20 @@ input {
     transition: all 0.1s ease-in-out;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* Media Queries */
 /* 1250px */
-@media(max-width:1250px) {
+@media (max-width: 1250px) {
     .package_details_input_class {
         height: 6vw;
     }
 }
 
 /* 1040px */
-@media(max-width:1040px) {}
+@media (max-width: 1040px) {
+}
 
 /* 950px */
-@media(max-width:950px) {
+@media (max-width: 950px) {
     #header_div img {
         width: 20vw;
     }
@@ -1316,38 +1043,14 @@ input {
         font-size: 3.5vw;
     }
 
-
-
-
-
-
-
-
-
-
     #filter_google_sheet_packages_names_div p {
         font-size: 3vw;
     }
-
-
-
-
-
 
     .section_title_text {
         font-size: 4vw;
         padding: 8px 14px;
     }
-
-
-
-
-
-
-
-
-
-
 
     /* LocalStorage Elements */
     #google_sheet_data_controller_div {
@@ -1358,11 +1061,6 @@ input {
     #google_sheet_data_controller_div p {
         font-size: 3vw;
     }
-
-
-
-
-
 
     .google_sheet_dropdown_div_class h6 {
         font-size: 3vw;
@@ -1376,34 +1074,10 @@ input {
         font-size: 6vw;
     }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     #hotel_two_room_data_input_divs_container input,
     #hotel_two_room_data_input_divs_container textarea {
         width: 90.9%;
     }
-
-
-
-
-
 
     .package_info_input_div {
         padding: 5px;
@@ -1440,10 +1114,6 @@ input {
         font-size: 3vw;
     }
 
-
-
-
-
     .custom_checkbox label {
         font-size: 3.5vw;
     }
@@ -1470,9 +1140,6 @@ input {
         width: 5vw;
         height: 5vw;
     } */
-
-
-
 
     .textarea_open_fullscreen_icon_class {
         font-size: 5vw;
@@ -1511,35 +1178,17 @@ input {
     .clint_movements_places_full_page_div p {
         font-size: 2.5vw;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
 /* 850px */
-@media(max-width:850px) {}
+@media (max-width: 850px) {
+}
 
 /* 760px */
-@media(max-width:760px) {
+@media (max-width: 760px) {
     #package_details_input_id {
         font-size: 14px;
     }
-
 
     /* Hotel info message box */
     #hotel_important_info_box_div {
@@ -1559,7 +1208,7 @@ input {
 }
 
 /* 650px */
-@media(max-width:650px) {
+@media (max-width: 650px) {
     #header_div {
         padding: 5px 15px;
     }
@@ -1580,10 +1229,6 @@ input {
         font-size: 4vw;
     }
 
-
-
-
-
     .header_navbar_links {
         padding: 5px 0;
     }
@@ -1591,19 +1236,6 @@ input {
     .header_navbar_links a {
         font-size: 4.5vw;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     /* LocalStorage Element */
     #google_sheet_data_controller_div {
@@ -1615,11 +1247,6 @@ input {
         font-size: 3.5vw;
         padding: 1px 2px;
     }
-
-
-
-
-
 
     .google_sheet_dropdown_div_class h6 {
         font-size: 4vw;
@@ -1633,17 +1260,6 @@ input {
         font-size: 9vw;
     }
 
-
-
-
-
-
-
-
-
-
-
-
     /* Hotel info message box */
     #hotel_important_info_box_div p {
         font-size: 3.5vw;
@@ -1654,24 +1270,6 @@ input {
         top: -5vw;
         right: 7px;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     .section_title_text_div {
         margin: 2px 0;
@@ -1687,19 +1285,10 @@ input {
         padding: 8px;
     }
 
-
-
-
-
     #hotel_two_room_data_input_divs_container input,
     #hotel_two_room_data_input_divs_container textarea {
         width: 95.9%;
     }
-
-
-
-
-
 
     .package_info_input_div {
         padding: 3px;
@@ -1740,11 +1329,6 @@ input {
         font-size: 5vw;
     }
 
-
-
-
-
-
     .custom_checkbox label {
         font-size: 4.5vw;
     }
@@ -1771,12 +1355,6 @@ input {
         width: 6vw;
         height: 6vw;
     } */
-
-
-
-
-
-
 
     .textarea_open_fullscreen_icon_class {
         font-size: 7vw;
@@ -1816,26 +1394,10 @@ input {
     .clint_movements_places_full_page_div p {
         font-size: 3vw;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
-
-
 /* 400px */
-@media(max-width:400px) {
+@media (max-width: 400px) {
     #header_div {
         padding: 5px 10px;
     }
@@ -1864,29 +1426,9 @@ input {
         font-size: 5.5vw;
     }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     #filter_google_sheet_packages_names_div p {
         font-size: 4.5vw;
     }
-
-
-
-
-
-
 
     #google_sheet_data_controller_div {
         margin-top: 11.5vw;
@@ -1898,14 +1440,6 @@ input {
         padding: 0;
     }
 
-
-
-
-
-
-
-
-
     .google_sheet_dropdown_div_class p {
         font-size: 5vw;
     }
@@ -1913,37 +1447,6 @@ input {
     .google_sheet_dropdown_div_class ion-icon {
         font-size: 10vw;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     .section_title_text {
         font-size: 6vw;
@@ -1980,10 +1483,6 @@ input {
         font-size: 7w;
     }
 
-
-
-
-
     .custom_checkbox {
         margin: 5px;
     }
@@ -2014,15 +1513,6 @@ input {
         width: 9vw;
         height: 9vw;
     } */
-
-
-
-
-
-
-
-
-
 
     .textarea_open_fullscreen_icon_class {
         font-size: 9vw;
@@ -2063,32 +1553,14 @@ input {
     .clint_movements_places_full_page_div p {
         font-size: 5vw;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 
 /* 320px */
-@media(max-width:320px) {
+@media (max-width: 320px) {
     .package_info_input_div input {
         height: 35px;
     }
 }
-
 
 /* ===== Custom Arabic Date Picker ===== */
 #custom_date_picker_backdrop {
@@ -2125,7 +1597,9 @@ input {
     transform: translate(-50%, -50%) scale(0.95);
     opacity: 0;
     pointer-events: none;
-    transition: transform 0.08s ease-in-out, opacity 0.08s ease-in-out;
+    transition:
+        transform 0.08s ease-in-out,
+        opacity 0.08s ease-in-out;
 }
 
 #custom_date_picker_dropdown.show {
@@ -2208,7 +1682,9 @@ input {
     border-radius: 50%;
     cursor: pointer;
     color: #1a1a1a;
-    transition: background 0.1s ease-in-out, color 0.1s ease-in-out;
+    transition:
+        background 0.1s ease-in-out,
+        color 0.1s ease-in-out;
 }
 
 .custom_date_picker_day_class:hover {
@@ -2273,7 +1749,7 @@ input {
 }
 
 /* Custom Date Picker - Responsive Overrides */
-@media(max-width:950px) {
+@media (max-width: 950px) {
     .custom_date_picker_nav_btn_class {
         width: 7vw;
         height: 7vw;
@@ -2300,7 +1776,7 @@ input {
     }
 }
 
-@media(max-width:760px) {
+@media (max-width: 760px) {
     .custom_date_picker_nav_btn_class {
         width: 9vw;
         height: 9vw;
@@ -2327,7 +1803,7 @@ input {
     }
 }
 
-@media(max-width:400px) {
+@media (max-width: 400px) {
     .custom_date_picker_nav_btn_class {
         width: 11vw;
         height: 11vw;
@@ -2351,5 +1827,146 @@ input {
     #custom_date_picker_cancel_btn {
         font-size: 4vw;
         padding: 4vw;
+    }
+}
+
+/* ===== Custom Date Picker - Months Dropdown (click the month title to pick a month) ===== */
+#custom_date_picker_month_year_span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    padding: 0.3em 0.9em;
+    border: 1px solid rgba(245, 197, 24, 0.45);
+    border-radius: 999px;
+    background: rgba(245, 197, 24, 0.12);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.1s ease-in-out;
+}
+
+/* Small arrow that shows the month title opens a dropdown */
+#custom_date_picker_month_year_span::after {
+    content: "";
+    border-left: 0.32em solid transparent;
+    border-right: 0.32em solid transparent;
+    border-top: 0.4em solid currentColor;
+    transition: transform 0.15s ease-in-out;
+}
+
+#custom_date_picker_month_year_span:active,
+#custom_date_picker_month_year_span.open {
+    background: rgba(245, 197, 24, 0.25);
+}
+
+#custom_date_picker_month_year_span.open::after {
+    transform: rotate(180deg);
+}
+
+/* The months dropdown drops down over the days area of the date picker */
+#custom_date_picker_calendar_div {
+    position: relative;
+}
+
+#custom_date_picker_months_div {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 0.55em;
+    padding: 0.7em;
+    box-sizing: border-box;
+    direction: rtl;
+    background: white;
+    font-size: 4vw;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-0.6em);
+    transition:
+        opacity 0.12s ease-in-out,
+        transform 0.12s ease-in-out,
+        visibility 0s linear 0.12s;
+}
+
+#custom_date_picker_months_div.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition:
+        opacity 0.12s ease-in-out,
+        transform 0.12s ease-in-out,
+        visibility 0s linear 0s;
+}
+
+.custom_date_picker_month_option_class {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+    padding: 0.3em 0.2em;
+    border: 1px solid #e1e8ec;
+    border-radius: 12px;
+    background: #f4f7f9;
+    color: #1a1a1a;
+    font-family: inherit;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        background 0.1s ease-in-out,
+        color 0.1s ease-in-out,
+        transform 0.08s ease-in-out;
+}
+
+.custom_date_picker_month_option_class:active {
+    transform: scale(0.95);
+}
+
+/* The current month */
+.custom_date_picker_month_option_current_class {
+    background: rgba(0, 87, 116, 0.15);
+    border-color: rgba(0, 87, 116, 0.35);
+    font-weight: bold;
+}
+
+/* The month on the screen now */
+.custom_date_picker_month_option_selected_class {
+    background: rgb(0, 87, 116);
+    border-color: rgb(0, 87, 116);
+    color: white;
+    font-weight: bold;
+}
+
+@media (hover: hover) {
+    .custom_date_picker_month_option_class:hover {
+        background: rgb(0, 87, 116);
+        border-color: rgb(0, 87, 116);
+        color: white;
+    }
+}
+
+@media (max-width: 950px) {
+    #custom_date_picker_months_div {
+        font-size: 2.5vw;
+    }
+}
+
+@media (max-width: 760px) {
+    #custom_date_picker_months_div {
+        font-size: 3vw;
+    }
+}
+
+@media (max-width: 400px) {
+    #custom_date_picker_months_div {
+        font-size: 4vw;
     }
 }
